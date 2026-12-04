@@ -11,7 +11,7 @@ class Maze():
         self.start = start
         self.end = end
 
-        self.generate()
+        # self.generate()
 
     def display_term(self):
         """
@@ -28,28 +28,28 @@ class Maze():
         E = self.edges
         print("┏", end="")
         for j in range(1, m):
-            print("━", end="")
+            print("━━", end="")
             if (j, j+1) in E:
                 print("━", end="")
             else:
                 print("┳", end="")
-        print("━┓")
+        print("━━┓")
 
         ## Affiche chaque ligne interne
         for i in range(n-1):
             # Affiche une ligne de case / murs verticaux
-            print("┃ ", end="")
-            for j in range(1, m+1):
+            print("┃", end="")
+            for j in range(1, m):
                 if (i*m+j, i*m+j+1) in E:
-                    print("  ", end="")
+                    print("   ", end="")
                 else:
-                    print(" ┃", end="")
-            print(" ┃")
+                    print("  ┃", end="")
+            print("  ┃")
             # Affiche une ligne de murs horizontaux
             if (i*m+1, (i+1)*m+1) in E:
-                print("┃ ", end="")
+                print("┃  ", end="")
             else:
-                print("┣━", end="")
+                print("┣━━", end="")
             for j in range(1, m+1):
                 # Intersection entre 4 murs (ou passages)
                 up = (i*m+j, i*m+j+1) not in E
@@ -59,17 +59,17 @@ class Maze():
                 bin_id = up + right*2 + down*4 + left*8
                 print(intersections[bin_id], end="")
                 # Mur ou pas entre deux intersections
-                print(("━" if left else " "), end="")
-            print("\n")
+                print(("━━" if left else "  "), end="")
+            print("")
         ## Affiche les murs du bas du labyrinthe
         print("┗", end="")
         for j in range(1, m):
-            print("━", end="")
+            print("━━", end="")
             if ((n-1)*m+j, (n-1)*m+j+1) in E:
                 print("━", end="")
             else:
                 print("┻", end="")
-        print("━┛")
+        print("━━┛")
 
 
     def generate(): 
@@ -86,4 +86,6 @@ class Maze():
         Verifie que le labyrinthe est soluble TODO
         """
 
-
+if __name__ == "__main__":
+    M = Maze(3, 3, 1, 9)
+    M.display_term()
